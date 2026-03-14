@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waiting Room · 2 Players</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- BUG FIX: leaveGame() was called but never defined — added here -->
+    <button class="leave-btn" onclick="leaveGame()">✕ Leave</button>
+    <div class="stars" id="star-container"></div>
+
+    <div class="waiting-container">
+        <h1>Waiting for players</h1>
+        <div class="player-list" id="playerList">
+            <div class="player-entry" id="p1">
+                <span class="status-dot" id="dot1"></span>
+                Player 1 — <span class="name-slot" id="name1">…</span>
+            </div>
+            <div class="player-entry" id="p2">
+                <span class="status-dot" id="dot2"></span>
+                Player 2 — <span class="name-slot" id="name2">…</span>
+            </div>
+        </div>
+        <p class="loading-text">Game starts when all 2 players join.</p>
+        <div style="margin-top:16px;">
+            <span style="color:rgba(255,255,255,0.4); font-size:0.85rem;">Room code</span><br>
+            <span class="room-pin">2410</span>
+        </div>
+    </div>
+
+    <script>
+        // BUG FIX: leaveGame missing on waiting room pages
+        window.leaveGame = function() {
+            if (confirm("Leave the waiting room?")) window.location.href = "lobby.html";
+        };
+    </script>
+    <script type="module" src="js/global.js"></script>
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/firebase-config.js"></script>
+</body>
+</html>

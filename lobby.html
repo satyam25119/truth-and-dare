@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Truth & Dare — Lobby</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="stars" id="star-container"></div>
+
+    <!-- History button -->
+    <div class="history-btn" onclick="toggleHistory()" title="Game History">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+    </div>
+
+    <!-- Name entry overlay -->
+    <div id="nameOverlay">
+        <div class="nameBox">
+            <h2>Enter Your Name</h2>
+            <input type="text" id="nameInput" placeholder="Your name" maxlength="20"
+                   autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false">
+            <button onclick="saveName()">Continue →</button>
+        </div>
+    </div>
+
+    <!-- History overlay -->
+    <div id="historyOverlay" class="modal-overlay" style="display:none;">
+        <div class="modal-box history-box">
+            <h2 style="color:white; margin-bottom:16px; font-size:1.2rem; letter-spacing:2px;">Game History</h2>
+            <div id="historyContent"></div>
+            <button onclick="toggleHistory()">Close</button>
+            <!-- BUG FIX: was calling toggleHistory() twice which opened the overlay back up -->
+            <button class="danger" onclick="clearHistory()">🗑 Clear History</button>
+        </div>
+    </div>
+
+    <!-- Main lobby -->
+    <div class="container-centered">
+        <div class="lobby-content" id="lobbyMenu" style="display:none;">
+            <h1 class="lobby-title">Truth &amp; Dare</h1>
+            <h2>Welcome, <span id="playerName"></span></h2>
+            <h3>Choose game size</h3>
+            <button class="menu-btn" onclick="createRoom(2)">👥 2 Players</button>
+            <button class="menu-btn" onclick="createRoom(3)">👥 3 Players</button>
+            <button class="menu-btn" onclick="createRoom(4)">👥 4 Players</button>
+            <button class="menu-btn" onclick="joinRoomPrompt()">🔑 Join with Room Code</button>
+            <button class="menu-btn" onclick="changeName()" style="margin-top:18px; opacity:0.5; font-size:0.8rem;">Change Name</button>
+        </div>
+    </div>
+
+    <script type="module" src="js/global.js"></script>
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/firebase-config.js"></script>
+
+    <script>
+        window.onload = () => {
+            const savedName = localStorage.getItem("truthDarePlayerName");
+            if (savedName) {
+                document.getElementById("nameOverlay").style.display = "none";
+                document.getElementById("lobbyMenu").style.display = "block";
+                document.getElementById("playerName").textContent = savedName;
+            }
+        };
+
+        function saveName() {
+            const name = document.getElementById("nameInput").value.trim();
+            if (!name) return alert("Please enter your name.");
+            localStorage.setItem("truthDarePlayerName", name);
+            document.getElementById("playerName").textContent = name;
+            document.getElementById("nameOverlay").style.display = "none";
+            document.getElementById("lobbyMenu").style.display = "block";
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("nameInput").addEventListener("keydown", (e) => {
+                if (e.key === "Enter") saveName();
+            });
+        });
+
+        function changeName() {
+            localStorage.removeItem("truthDarePlayerName");
+            document.getElementById("nameInput").value = "";
+            document.getElementById("nameOverlay").style.display = "flex";
+            document.getElementById("lobbyMenu").style.display = "none";
+        }
+
+        // ── HISTORY SYSTEM ─────────────────────────────────────────
+        window.toggleHistory = () => {
+            const overlay = document.getElementById("historyOverlay");
+            if (overlay.style.display === "flex") {
+                overlay.style.display = "none";
+                return;
+            }
+            renderHistory();
+            overlay.style.display = "flex";
+        };
+
+        function renderHistory() {
+            const hist = JSON.parse(localStorage.getItem("truthDareHistory") || "[]");
+            const content = document.getElementById("historyContent");
+
+            if (hist.length === 0) {
+                content.innerHTML = "<p style='color:rgba(255,255,255,0.4); padding:20px 0;'>No games recorded yet!</p>";
+                return;
+            }
+
+            content.innerHTML = hist.map(item => `
+                <div class="history-item">
+                    <span class="hi-name">${item.target || "?"}</span>
+                    <span class="hi-badge ${item.choice || 'truth'}">${item.choice || "?"}</span>
+                    ${item.skipped ? '<span class="hi-badge" style="background:rgba(255,50,50,0.2);color:#ff9999;margin-left:3px;">SKIPPED</span>' : ''}
+                    <span style="color:rgba(255,255,255,0.5); font-size:0.8rem;"> asked by ${item.asker || "?"}</span>
+                    <p><strong style="color:#fff;">Q:</strong> ${item.prompt || "—"}</p>
+                    <p><strong style="color:#fff;">A:</strong> ${item.skipped ? "😬 (skipped)" : (item.answer || "—")}</p>
+                    <p class="hi-date">${item.date || ""}</p>
+                </div>
+            `).join("");
+        }
+
+        // BUG FIX: was calling toggleHistory();toggleHistory() which re-opened the modal
+        window.clearHistory = () => {
+            if (confirm("Delete all game history?")) {
+                localStorage.removeItem("truthDareHistory");
+                renderHistory(); // just refresh the content, keep overlay open
+            }
+        };
+    </script>
+</body>
+</html>

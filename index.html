@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Truth & Dare</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@200;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+	<link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon.png">
+	
+    <style>
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 5rem;
+            font-weight: 400;
+            color: var(--gold);
+            margin: 0;
+            letter-spacing: 15px; /* Wide spacing looks very elegant */
+            text-transform: uppercase;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3); /* Subtle gold glow */
+        }
+
+        p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 200;
+            letter-spacing: 5px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars" id="star-container"></div>
+
+    <div class="content">
+        <h1>Truth & dare</h1>
+        <p>by satyam kumar</p>
+        <div class="line"></div>
+    </div>
+	
+	<script type="module" src="js/global.js"></script>
+	<script>
+	setTimeout(() => { window.location.href = 'lobby.html'; }, 5000);
+	</script>
+</body>
+</html>

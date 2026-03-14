@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Game Room · 2 Players</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet">
+    <style>        #p1 { top:36px; left:50%; transform:translateX(-50%); }
+        #p2 { bottom:36px; left:50%; transform:translateX(-50%); }</style>
+</head>
+<body>
+
+    <button class="leave-btn" onclick="leaveGame()">✕ Leave</button>
+    <div class="stars" id="star-container"></div>
+
+    <!-- Score bar -->
+    <div id="scoreBar"></div>
+
+    <div class="game-container">
+        <div class="player p-color-1" id="p1"><span class="slot-label">Player 1</span><span id="name1">…</span></div>
+        <div class="player p-color-2" id="p2"><span class="slot-label">Player 2</span><span id="name2">…</span></div>
+
+        <div class="bottle-container" id="bottle" onclick="spinBottle()">
+            <img id="image-to-spin" src="assets/images/bottle.png" alt="Spin">
+        </div>
+
+        <div id="roundBadge"></div>
+        <div id="game-log">🍾 Tap the bottle to spin!</div>
+    </div>
+
+    <!-- Target chooses Truth or Dare -->
+    <div class="game-popup" id="choosePopup">
+        <h2>🎯 Your turn — choose!</h2>
+        <div class="btn-group">
+            <button class="truth-btn" onclick="selectChoice('truth')">🧠 Truth</button>
+            <button class="dare-btn"  onclick="selectChoice('dare')">🔥 Dare</button>
+        </div>
+    </div>
+
+    <!-- Asker writes prompt -->
+    <div class="game-popup" id="askerPopup">
+        <h2 id="askerTitle">Give a Challenge</h2>
+        <textarea id="customPrompt" placeholder="Write something…"></textarea>
+        <div class="btn-group">
+            <button onclick="useRandom()">🎲 Random</button>
+            <button onclick="submitPrompt()">✔ Send</button>
+        </div>
+    </div>
+
+    <!-- Target answers -->
+    <div class="game-popup" id="answererPopup">
+        <h2 id="promptDisplay">Wait for your challenge…</h2>
+        <textarea id="answerText" placeholder="Your response…"></textarea>
+        <div class="btn-group">
+            <button onclick="submitAnswer()">✔ Done</button>
+            <button id="skipBtn" onclick="skipChallenge()">😬 Skip (−1pt)</button>
+        </div>
+    </div>
+
+    <!-- Result shown to all — loops back with "Next Turn" -->
+    <div class="game-popup" id="resultPopup">
+        <h2 id="resultTitle">Result</h2>
+        <div class="result-answer" id="resultText"></div>
+        <!-- Emoji reactions (NEW) -->
+        <div id="reactionRow">
+            <button class="reaction-btn" onclick="sendReaction('🔥')">🔥</button>
+            <button class="reaction-btn" onclick="sendReaction('😂')">😂</button>
+            <button class="reaction-btn" onclick="sendReaction('👏')">👏</button>
+            <button class="reaction-btn" onclick="sendReaction('😱')">😱</button>
+            <button class="reaction-btn" onclick="sendReaction('💀')">💀</button>
+        </div>
+        <div class="btn-group" style="margin-top:10px;">
+            <button id="nextTurnBtn" onclick="finishTurn()">Next Turn →</button>
+        </div>
+    </div>
+
+    <script type="module" src="js/global.js"></script>
+    <script type="module" src="js/game.js"></script>
+    <script type="module" src="js/firebase-config.js"></script>
+</body>
+</html>
